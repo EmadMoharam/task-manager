@@ -6,32 +6,43 @@ import TaskList from './TaskList';
 interface Task {
   id: number;
   name: string;
+  descrip: string;
 }
 
 function App() {
-  const [tasks, setTask] = useState<Task[]>([])
+  const [tasks, setTask] = useState<Task[]>([]);
 
-  function setTaskToTask(text: {name: string}) {
+  function setTaskToTask(text: { name: string; descrip: string }) {
     const newTask: Task = {
       id: Date.now(),
-      name: text.name
-    }
-    setTask((preve) => [...preve, newTask])
+      name: text.name,
+      descrip: text.descrip,
+    };
+    if (!newTask.name.trim() || !newTask.descrip.trim()) return;
+
+    setTask((preve) => [...preve, newTask]);
   }
 
   function DeleteTask(id: number) {
-    const deleted = tasks.filter((i) => i.id !== id)
-    setTask(deleted);
+    setTask(tasks.filter((i) => i.id !== id));
   }
-  
-  return(
-    <div className='app'>
+
+  function handleEdit(id: number, newName: string, newDes: string) {
+    setTask((prev) =>
+      prev.map((task) =>
+        task.id === id ? { ...task, name: newName, descrip: newDes } : task
+      )
+    );
+  }
+
+  return (
+    <div className="app">
       <h1>CoreDesk</h1>
-      <h1>منصة ادارة المهام</h1>
-    <InputForm onAdd={setTaskToTask}/>
-    <TaskList tasks={tasks}
-    onDelete={DeleteTask} />
+      <h1>منصة إدارة المهام</h1>
+      <InputForm onAdd={setTaskToTask} />
+      <TaskList tasks={tasks} onDelete={DeleteTask} onEdit={handleEdit} />
     </div>
-  )
+  );
 }
+
 export default App;
