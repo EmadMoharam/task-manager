@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 
 interface InputTaskProps {
-  onAdd: (task: { name: string; descrip: string }) => void;
+  onAdd: (task: { name: string; descrip: string;}) => void;
 }
 
 function InputForm({ onAdd }: InputTaskProps) {
   const [name, setName] = useState<string>("");
   const [descrip, setDescrip] = useState<string>("");
+
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,6 +31,7 @@ function InputForm({ onAdd }: InputTaskProps) {
         placeholder="اكتب وصف المهمة هنا..."
       />
 
+     
       <button type="submit">إضافة</button>
     </form>
   );

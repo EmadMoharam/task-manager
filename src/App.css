@@ -300,3 +300,32 @@ form button:active {
     max-height: 35vh;
   }
 }
+
+
+.completed {
+  text-decoration: line-through;
+  color: #c3e2bd;
+  background-color: #0e1b0b;
+  opacity: 0.6;
+}
+
+.completed::after {
+  content: ' ☑';
+  font-size: 22px;
+  color: #b9e4b0;
+}
+
+
+
+input[type="checkbox"] {
+  margin-right: 5px;
+  width: 29px;
+  height: 33px;
+  cursor: pointer;
+  background-color: #5a5c5e;
+}
+
+
+input[type="checkbox"]:hover {
+  transform: scale(1.15);
+}

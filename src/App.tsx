@@ -7,17 +7,20 @@ interface Task {
   id: number;
   name: string;
   descrip: string;
+  completed: boolean;
 }
 
 function App() {
   const [tasks, setTask] = useState<Task[]>([]);
 
-  function setTaskToTask(text: { name: string; descrip: string }) {
+  function setTaskToTask(text: { name: string; descrip: string;}) {
     const newTask: Task = {
       id: Date.now(),
       name: text.name,
       descrip: text.descrip,
+
     };
+
     if (!newTask.name.trim() || !newTask.descrip.trim()) return;
 
     setTask((preve) => [...preve, newTask]);
@@ -35,14 +38,19 @@ function App() {
     );
   }
 
+
+  function handleToggleComplete(id: number) {
+    setTask((prev) => prev.map((task) => task.id === id ? {...task, completed: !task.completed} : task))
+  }
+
   return (
     <div className="app">
       <h1>CoreDesk</h1>
       <h1>منصة إدارة المهام</h1>
       <InputForm onAdd={setTaskToTask} />
-      <TaskList tasks={tasks} onDelete={DeleteTask} onEdit={handleEdit} />
+      <TaskList tasks={tasks} onDelete={DeleteTask} onEdit={handleEdit}  onToggle={handleToggleComplete}/>
     </div>
   );
 }
 
-export default App;
+export default App; 
